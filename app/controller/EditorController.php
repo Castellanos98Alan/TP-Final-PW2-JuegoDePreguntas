@@ -26,7 +26,7 @@ class EditorController
         }
 
         $rol = (int)($_SESSION['rol'] ?? $_SESSION['id_rol'] ?? 0);
-        if ($rol !== 2 && $rol !== 3) {
+        if ($rol !== 2) {
             Redirect::toLobby();
         }
     }
