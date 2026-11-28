@@ -25,27 +25,27 @@
         text-align: center;
     }
 
-    .registro-emblem {
-        width: 48px;
-        height: 48px;
-        margin: 0 auto 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 2px solid #D4AF55;
-        border-radius: 50%;
-        color: #F1CD73;
-        font-size: 24px;
-        box-shadow: 0 0 14px rgba(212, 175, 85, 0.25);
+    .registro-logo-img {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+        margin: 0 auto 10px;
+        display: block;
+        filter: drop-shadow(0 4px 12px rgba(245, 200, 75, 0.45));
+        transition: transform 0.25s ease;
+    }
+
+    .registro-logo-img:hover {
+        transform: scale(1.08) rotate(-3deg);
     }
 
     .registro-header h2 {
-        font-family: 'Permanent Marker', cursive;
+        font-family: 'Russo One', sans-serif;
         color: #F1CD73;
-        font-size: clamp(24px, 5vw, 32px);
+        font-size: clamp(22px, 5vw, 30px);
         margin: 0;
-        letter-spacing: 1px;
-        text-shadow: 0 2px 14px rgba(212, 175, 85, 0.2);
+        letter-spacing: 1.5px;
+        text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
     }
 
     .registro-header p {
@@ -279,7 +279,7 @@
     <div class="registro-card">
 
         <div class="registro-header">
-            <div class="registro-emblem" aria-hidden="true">✦</div>
+            <img src="public/img-logo-principal/logoAnimeQuiz.png" alt="Anime Quiz Logo" class="registro-logo-img">
             <h2>REGISTRO DE JUGADOR</h2>
             <p>Creá tu perfil y unite a las batallas de trivia</p>
         </div>

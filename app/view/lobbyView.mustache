@@ -52,6 +52,52 @@
     }
 
     /* ===========================
+       BANNER DE BIENVENIDA CON LOGO
+    =========================== */
+    .lobby-hero {
+        background: linear-gradient(135deg, rgba(6, 19, 46, 0.90), rgba(11, 40, 95, 0.90));
+        border: 1px solid #d4a72c;
+        border-radius: 18px;
+        padding: 16px 24px;
+        margin-bottom: 20px;
+        box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.35), 0 0 15px rgba(35, 96, 255, 0.15);
+    }
+
+    .lobby-hero-content {
+        width: 100%;
+    }
+
+    .lobby-hero-badge {
+        font-family: 'Russo One', sans-serif;
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: #d4a72c;
+        text-transform: uppercase;
+        display: inline-block;
+        margin-bottom: 3px;
+    }
+
+    .lobby-hero-title {
+        font-family: 'Russo One', sans-serif;
+        font-size: clamp(20px, 3.5vw, 28px);
+        color: #FFFFFF;
+        letter-spacing: 1.5px;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .lobby-hero-username {
+        color: #f5c84b;
+        text-shadow: 0 0 12px rgba(245, 200, 75, 0.4);
+    }
+
+    .lobby-hero-subtitle {
+        color: #c6d7f5;
+        font-size: 13px;
+        margin: 4px 0 0;
+    }
+
+    /* ===========================
        ESTADÍSTICAS RÁPIDAS
     =========================== */
     .estadisticas {
@@ -336,6 +382,11 @@
             padding: 0 12px;
         }
 
+        .lobby-hero {
+            text-align: center;
+            padding: 14px 12px;
+        }
+
         /* Estadísticas: 2 arriba + 1 a lo ancho abajo */
         .estadisticas {
             grid-template-columns: repeat(2, 1fr);
@@ -444,6 +495,15 @@
 </style>
 
 <div class="container">
+
+    <!-- BIENVENIDA -->
+    <header class="lobby-hero">
+        <div class="lobby-hero-content">
+            <span class="lobby-hero-badge">LOBBY PRINCIPAL</span>
+            <h1 class="lobby-hero-title">¡BIENVENIDO, <span class="lobby-hero-username">{{username}}</span>!</h1>
+            <p class="lobby-hero-subtitle">Preguntados Anime Quiz &bull; Seleccioná una opción para poner a prueba tu conocimiento</p>
+        </div>
+    </header>
 
     <!-- 1. ESTADÍSTICAS DEL JUGADOR -->
     <section class="estadisticas">

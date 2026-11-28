@@ -9,28 +9,30 @@
         box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
     }
 
-    .emblem {
-        width: 54px;
-        height: 54px;
-        margin: 0 auto 18px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 2px solid #D4AF55;
-        border-radius: 50%;
-        color: #F1CD73;
-        font-size: 29px;
+    .login-logo-img {
+        width: 84px;
+        height: 84px;
+        object-fit: contain;
+        margin: 0 auto 12px;
+        display: block;
+        filter: drop-shadow(0 4px 14px rgba(245, 200, 75, 0.45));
+        transition: transform 0.25s ease;
+    }
+
+    .login-logo-img:hover {
+        transform: scale(1.08) rotate(-3deg);
     }
 
     .login-container h1 {
         margin: 0;
         text-align: center;
         color: #F1CD73;
-        font-family: 'Permanent Marker', cursive;
-        font-size: clamp(30px, 7vw, 42px);
+        font-family: 'Russo One', sans-serif;
+        font-size: clamp(26px, 6vw, 36px);
+        letter-spacing: 2px;
         font-weight: 400;
-        line-height: 1.2;
-        text-shadow: 0 2px 16px rgba(212, 175, 85, 0.12);
+        line-height: 1.15;
+        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8), 0 0 20px rgba(245, 200, 75, 0.35);
     }
 
     .edition {
@@ -187,10 +189,10 @@
 </style>
 
 <div class="login-container">
-    <div class="emblem" aria-hidden="true">✦</div>
+    <img src="public/img-logo-principal/logoAnimeQuiz.png" alt="Anime Quiz Logo" class="login-logo-img">
 
     <h1>PREGUNTADOS</h1>
-    <p class="edition">ANIME EDITION</p>
+    <p class="edition">ANIME QUIZ</p>
     <p class="subtitle">Demostrá cuánto sabés de anime.</p>
 
     {{#registro_pendiente}}

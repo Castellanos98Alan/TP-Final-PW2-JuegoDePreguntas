@@ -13,7 +13,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Russo+One&family=Permanent+Marker&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -97,7 +97,7 @@
         .header-container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 14px 20px;
+            padding: 8px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -108,39 +108,47 @@
         .brand-link {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             text-decoration: none;
             min-width: 0;
+            transition: transform 0.2s ease;
         }
 
-        .brand-emblem {
-            width: 38px;
-            height: 38px;
-            border: 2px solid #D4AF55;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #F1CD73;
-            font-size: 20px;
+        .brand-link:hover {
+            transform: scale(1.02);
+        }
+
+        .brand-logo-img {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 12px rgba(245, 200, 75, 0.55));
+            transition: transform 0.25s ease;
             flex-shrink: 0;
         }
 
+        .brand-link:hover .brand-logo-img {
+            transform: scale(1.06) rotate(-3deg);
+        }
+
         .brand-text h1 {
-            font-family: 'Permanent Marker', cursive;
-            font-size: 20px;
+            font-family: 'Russo One', sans-serif;
+            font-size: 22px;
             color: #F1CD73;
-            letter-spacing: 1px;
-            line-height: 1;
+            letter-spacing: 1.5px;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
         }
 
         .brand-text span {
-            font-size: 10px;
-            letter-spacing: 2.5px;
-            color: #B6C9E6;
+            font-family: 'Russo One', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #FFFFFF;
+            text-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
             font-weight: 700;
             display: block;
-            margin-top: 2px;
+            margin-top: 3px;
         }
 
         .nav-actions {
@@ -309,8 +317,12 @@
             }
         }
 
-        /* Celulares angostos (320-480): solo el emblema, el nombre del sitio sobra */
+        /* Celulares angostos (320-480): solo el logo, el texto del sitio sobra */
         @media (max-width: 480px) {
+            .brand-logo-img {
+                width: 58px;
+                height: 58px;
+            }
             .brand-text {
                 display: none;
             }
@@ -324,10 +336,10 @@
 <header class="site-header">
     <div class="header-container">
         <a href="lobby" class="brand-link" aria-label="Preguntados Anime - ir al lobby">
-            <div class="brand-emblem" aria-hidden="true">✦</div>
+            <img src="public/img-logo-principal/logoAnimeQuiz.png" alt="Anime Quiz Logo" class="brand-logo-img">
             <div class="brand-text">
                 <h1>PREGUNTADOS</h1>
-                <span>ANIME EDITION</span>
+                <span>ANIME QUIZ</span>
             </div>
         </a>
 
