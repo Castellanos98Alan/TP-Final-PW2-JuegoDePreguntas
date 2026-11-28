@@ -201,8 +201,8 @@ class PartidaModel
 
         $cantidadReportes = (int)$resultado['total'];
 
-        // Si alcanza o supera los 10 reportes de usuarios distintos, se desactiva.
-        if ($cantidadReportes >= 10) {
+        // Si tiene al menos un reporte pendiente, se desactiva y pasa a revisión del Editor.
+        if ($cantidadReportes > 0) {
 
             $sql = "UPDATE pregunta
             SET esta_activa = 0,

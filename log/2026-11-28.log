@@ -4971,3 +4971,346 @@
               AND p.esta_activa = 0
             GROUP BY p.id, p.enunciado, c.nombre
             ORDER BY cantidad_reportes DESC
+[20:26:36] [INFO] SELECT id, username, id_rol, foto_perfil
+        FROM usuario
+        WHERE username = :usuario
+        AND password = :password
+        AND esta_activo = 1
+[20:26:36] [INFO] SELECT u.nombre_completo,
+            u.username,
+            u.foto_perfil,
+            u.pais,
+            u.ciudad,
+            u.id_rol,
+            COALESCE((SELECT SUM(p.puntaje)
+                      FROM partida p
+                      WHERE p.id_usuario = u.id
+                        AND MONTH(p.created_at) = MONTH(CURRENT_DATE())
+                        AND YEAR(p.created_at) = YEAR(CURRENT_DATE())), 0) AS puntaje_acumulado,
+            COALESCE((SELECT SUM(p.puntaje)
+                      FROM partida p
+                      WHERE p.id_usuario = u.id), 0) AS puntaje_historico,
+            DATE_FORMAT(u.created_at, '%d/%m/%Y') AS miembro_desde
+            FROM usuario u
+            WHERE u.id = :id
+            AND u.esta_activo = 1
+[20:26:36] [INFO] SELECT id, puntaje, resultado, fecha, numero_partida
+            FROM (
+                SELECT id,
+                       puntaje,
+                       resultado,
+                       DATE_FORMAT(created_at, '%d/%m/%Y') AS fecha,
+                       ROW_NUMBER() OVER (ORDER BY id ASC) AS numero_partida
+                FROM partida
+                WHERE id_usuario = :idUsuario
+            ) AS historial
+            ORDER BY numero_partida DESC
+            LIMIT 5
+[20:26:36] [INFO] SELECT COUNT(*) + 1 AS posicion
+            FROM (
+                SELECT u.id, u.username, COALESCE(SUM(p.puntaje), 0) AS total
+                FROM usuario u
+                LEFT JOIN partida p ON u.id = p.id_usuario
+                                   AND MONTH(p.created_at) = :mes1
+                                   AND YEAR(p.created_at) = :anio1
+                WHERE u.id_rol = 1 AND u.esta_activo = 1
+                GROUP BY u.id, u.username
+            ) r
+            CROSS JOIN (
+                SELECT u.id, u.username, COALESCE(SUM(p.puntaje), 0) AS total
+                FROM usuario u
+                LEFT JOIN partida p ON u.id = p.id_usuario
+                                   AND MONTH(p.created_at) = :mes2
+                                   AND YEAR(p.created_at) = :anio2
+                WHERE u.id = :id
+                GROUP BY u.id, u.username
+            ) yo
+            WHERE r.total > yo.total
+               OR (r.total = yo.total AND r.username < yo.username)
+[20:26:42] [INFO] SELECT id 
+                FROM partida 
+                WHERE id_usuario = :usuarioId 
+                AND resultado = 'En curso' 
+                LIMIT 1
+[20:26:42] [INFO] SELECT id, nombre, imagen
+                FROM anime
+                WHERE esta_activo = 1
+                ORDER BY nombre ASC
+[20:26:43] [INFO] SELECT id 
+                FROM partida 
+                WHERE id_usuario = :usuarioId 
+                AND resultado = 'En curso' 
+                LIMIT 1
+[20:26:43] [INFO] SELECT COUNT(*) AS total
+            FROM historial_respuesta
+            WHERE usuario_id = :usuarioId
+[20:26:43] [INFO] 
+        SELECT c.id
+        FROM pregunta p
+
+        INNER JOIN categoria c
+            ON p.categoria_id = c.id AND c.esta_activa = 1
+
+        WHERE p.esta_activa = 1
+
+        AND p.anime_id IN (:anime0)
+
+        
+
+        GROUP BY c.id
+
+        ORDER BY RAND()
+
+        LIMIT 1
+    
+[20:26:43] [INFO] 
+        SELECT
+            p.id,
+            p.enunciado,
+            p.respuesta_a,
+            p.respuesta_b,
+            p.respuesta_c,
+            p.respuesta_d,
+            p.tipo_pregunta,
+            p.recurso,
+            p.dificultad,
+            a.nombre AS anime,
+            c.nombre AS categoria
+
+        FROM pregunta p
+
+        INNER JOIN anime a
+            ON p.anime_id = a.id
+
+        INNER JOIN categoria c
+            ON p.categoria_id = c.id AND c.esta_activa = 1
+
+        LEFT JOIN usuario_pregunta up
+            ON p.id = up.pregunta_id
+            AND up.usuario_id = :usuarioId
+
+        WHERE p.esta_activa = 1
+
+        AND p.anime_id IN (:anime0)
+
+        AND c.id = :categoriaId
+
+        
+    
+        AND up.pregunta_id IS NULL
+
+        ORDER BY
+            CASE
+                WHEN p.dificultad = :dificultad THEN 0
+                ELSE 1
+            END,
+            RAND()
+
+        LIMIT 1
+    
+[20:26:43] [INFO] INSERT INTO partida (id_usuario, puntaje, resultado) 
+                VALUES (:usuarioId, 0, 'En curso')
+[20:26:43] [INFO] SELECT id 
+                  FROM partida 
+                  WHERE id_usuario = :usuarioId 
+                  ORDER BY id DESC 
+                  LIMIT 1
+[20:26:43] [INFO] INSERT INTO usuario_pregunta
+                (
+                    usuario_id,
+                    pregunta_id,
+                    respondida_correctamente
+                )
+            VALUES
+                (
+                    :usuarioId,
+                    :preguntaId,
+                    NULL
+                )
+            ON DUPLICATE KEY UPDATE
+                pregunta_id = pregunta_id
+[20:26:43] [INFO] SELECT COUNT(*) AS total
+            FROM historial_respuesta
+            WHERE usuario_id = :usuarioId
+[20:26:45] [INFO] SELECT respuesta_correcta
+                FROM pregunta
+                WHERE id = :idPregunta
+                AND esta_activa = 1
+[20:26:45] [INFO] UPDATE usuario_pregunta
+            SET respondida_correctamente = :fueCorrecta,
+                fecha_respuesta = CURRENT_TIMESTAMP
+            WHERE usuario_id = :usuarioId
+            AND pregunta_id = :preguntaId
+[20:26:45] [INFO] INSERT INTO historial_respuesta
+                    (usuario_id, pregunta_id, fue_correcta)
+                    VALUES
+                    (:usuarioId, :preguntaId, :fueCorrecta)
+[20:26:45] [INFO] SELECT COUNT(*) AS total
+            FROM historial_respuesta
+            WHERE pregunta_id = :preguntaId
+[20:26:45] [INFO] SELECT respuesta_correcta
+                FROM pregunta
+                WHERE id = :id
+[20:26:45] [INFO] UPDATE partida 
+                SET puntaje = :puntaje, 
+                    resultado = :resultado 
+                WHERE id = :idPartida
+[20:26:54] [INFO] SELECT COUNT(*) AS total
+            FROM reporte_pregunta
+            WHERE usuario_id = :usuarioId
+            AND pregunta_id = :preguntaId
+[20:26:54] [INFO] INSERT INTO reporte_pregunta
+                (usuario_id, pregunta_id, motivo, descripcion)
+            VALUES
+                (:usuarioId, :preguntaId, :motivo, :descripcion)
+[20:26:54] [INFO] SELECT COUNT(DISTINCT usuario_id) AS total
+            FROM reporte_pregunta
+            WHERE pregunta_id = :preguntaId
+            AND estado = 'Pendiente'
+[20:26:54] [INFO] UPDATE pregunta
+            SET esta_activa = 0,
+                estado_revision = 'Baja por reportes'
+            WHERE id = :preguntaId
+            AND esta_activa = 1
+            AND estado_revision = 'Aprobada'
+[20:26:55] [INFO] SELECT u.nombre_completo,
+            u.username,
+            u.foto_perfil,
+            u.pais,
+            u.ciudad,
+            u.id_rol,
+            COALESCE((SELECT SUM(p.puntaje)
+                      FROM partida p
+                      WHERE p.id_usuario = u.id
+                        AND MONTH(p.created_at) = MONTH(CURRENT_DATE())
+                        AND YEAR(p.created_at) = YEAR(CURRENT_DATE())), 0) AS puntaje_acumulado,
+            COALESCE((SELECT SUM(p.puntaje)
+                      FROM partida p
+                      WHERE p.id_usuario = u.id), 0) AS puntaje_historico,
+            DATE_FORMAT(u.created_at, '%d/%m/%Y') AS miembro_desde
+            FROM usuario u
+            WHERE u.id = :id
+            AND u.esta_activo = 1
+[20:26:55] [INFO] SELECT id, puntaje, resultado, fecha, numero_partida
+            FROM (
+                SELECT id,
+                       puntaje,
+                       resultado,
+                       DATE_FORMAT(created_at, '%d/%m/%Y') AS fecha,
+                       ROW_NUMBER() OVER (ORDER BY id ASC) AS numero_partida
+                FROM partida
+                WHERE id_usuario = :idUsuario
+            ) AS historial
+            ORDER BY numero_partida DESC
+            LIMIT 5
+[20:26:55] [INFO] SELECT COUNT(*) + 1 AS posicion
+            FROM (
+                SELECT u.id, u.username, COALESCE(SUM(p.puntaje), 0) AS total
+                FROM usuario u
+                LEFT JOIN partida p ON u.id = p.id_usuario
+                                   AND MONTH(p.created_at) = :mes1
+                                   AND YEAR(p.created_at) = :anio1
+                WHERE u.id_rol = 1 AND u.esta_activo = 1
+                GROUP BY u.id, u.username
+            ) r
+            CROSS JOIN (
+                SELECT u.id, u.username, COALESCE(SUM(p.puntaje), 0) AS total
+                FROM usuario u
+                LEFT JOIN partida p ON u.id = p.id_usuario
+                                   AND MONTH(p.created_at) = :mes2
+                                   AND YEAR(p.created_at) = :anio2
+                WHERE u.id = :id
+                GROUP BY u.id, u.username
+            ) yo
+            WHERE r.total > yo.total
+               OR (r.total = yo.total AND r.username < yo.username)
+[20:27:03] [INFO] SELECT id, username, id_rol, foto_perfil
+        FROM usuario
+        WHERE username = :usuario
+        AND password = :password
+        AND esta_activo = 1
+[20:27:03] [INFO] SELECT
+                p.id,
+                p.enunciado AS descripcion,
+                a.nombre AS anime,
+                c.nombre AS categoria,
+                p.respuesta_a,
+                p.respuesta_b,
+                p.respuesta_c,
+                p.respuesta_d,
+                p.respuesta_correcta,
+                p.tipo_pregunta,
+                p.recurso,
+                'Sugerida' AS creador
+            FROM pregunta p
+            LEFT JOIN categoria c ON p.categoria_id = c.id
+            LEFT JOIN anime a ON p.anime_id = a.id
+            WHERE p.estado_revision = 'Pendiente'
+            ORDER BY p.id DESC
+[20:27:03] [INFO] SELECT COUNT(*) AS total
+            FROM pregunta p
+             WHERE p.estado_revision IN (
+    'Aprobada',
+    'Baja por reportes',
+    'Rechazada'
+)
+[20:27:03] [INFO] SELECT
+                p.id,
+                p.enunciado AS descripcion,
+                c.nombre AS categoria,
+                p.esta_activa,
+                p.estado_revision
+            FROM pregunta p
+            LEFT JOIN categoria c ON p.categoria_id = c.id
+            WHERE p.estado_revision IN (
+    'Aprobada',
+    'Baja por reportes',
+    'Rechazada'
+) ORDER BY p.id DESC
+              LIMIT 10 OFFSET 0
+[20:27:03] [INFO] SELECT id, nombre
+            FROM anime
+            ORDER BY nombre ASC
+[20:27:03] [INFO] SELECT id, nombre
+            FROM categoria
+            WHERE esta_activa = 1
+            ORDER BY nombre ASC
+[20:27:03] [INFO] SELECT c.id, c.nombre, c.descripcion, c.esta_activa,
+            (SELECT COUNT(*) FROM pregunta p WHERE p.categoria_id = c.id) AS cantidad
+            FROM categoria c ORDER BY c.nombre
+[20:27:03] [INFO] SELECT a.id, a.nombre, a.imagen, a.esta_activo,
+            (SELECT COUNT(*)
+             FROM pregunta p
+             INNER JOIN categoria c ON p.categoria_id = c.id
+             WHERE p.anime_id = a.id
+             AND p.esta_activa = 1
+             AND c.esta_activa = 1) AS cantidad
+            FROM anime a
+            ORDER BY a.nombre
+[20:27:03] [INFO] SELECT 
+                r.id AS reporte_id,
+                r.motivo,
+                r.descripcion AS comentario,
+                r.pregunta_id,
+                p.enunciado AS pregunta_descripcion,
+                c.nombre AS categoria
+            FROM reporte_pregunta r
+            INNER JOIN pregunta p ON r.pregunta_id = p.id
+            LEFT JOIN categoria c ON p.categoria_id = c.id
+            WHERE r.estado = 'Pendiente'
+            ORDER BY r.id DESC
+[20:27:03] [INFO] SELECT
+                p.id,
+                p.enunciado AS descripcion,
+                c.nombre AS categoria,
+                COUNT(DISTINCT r.usuario_id) AS cantidad_reportes
+            FROM pregunta p
+            LEFT JOIN categoria c
+                ON p.categoria_id = c.id
+            LEFT JOIN reporte_pregunta r
+                ON r.pregunta_id = p.id
+                AND r.estado = 'Pendiente'
+            WHERE p.estado_revision = 'Baja por reportes'
+              AND p.esta_activa = 0
+            GROUP BY p.id, p.enunciado, c.nombre
+            ORDER BY cantidad_reportes DESC
