@@ -269,6 +269,8 @@
                 <input type="text" id="pregunta" name="pregunta" class="form-control" 
                        placeholder="Ej: ¿Quién es el capitán de la tripulación de Sombrero de Paja?" 
                        minlength="10" maxlength="100" required 
+                       pattern="^¿.+\?$" 
+                       title="La pregunta debe comenzar con '¿' y terminar con '?'" 
                        oninput="actualizarContador('pregunta', 'contador-pregunta', 100)">
                 <div class="char-info">
                     <span class="char-hint">Mínimo 10 caracteres, máximo 100.</span>

@@ -72,6 +72,12 @@ class SugerirPreguntaController
             return;
         }
 
+        if (!preg_match('/^¿.+\?$/u', $pregunta)) {
+            $_SESSION['sugerir_error'] = "La pregunta debe comenzar con '¿' y terminar con '?'.";
+            Redirect::toSugerirPregunta();
+            return;
+        }
+
         if ($animeId <= 0) {
             $_SESSION['sugerir_error'] = "Debés seleccionar un anime.";
             Redirect::toSugerirPregunta();
