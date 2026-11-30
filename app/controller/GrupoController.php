@@ -12,7 +12,7 @@ class GrupoController{
             "mensaje" => "Grupo TP Programación Web 2",
             "integrantes" => [
                 ["nombre" => "Arrojas Brian Arian"],
-                ["nombre" => "Castellano Alan"],
+                ["nombre" => "Castellanos Alan"],
                 ["nombre" => "Frias Uriel"],
                 ["nombre" => "Gaete Axel"],
                 ["nombre" => "Ibañez Juan"]
